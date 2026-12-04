@@ -2,8 +2,8 @@
 ## Plataforma Digital de Interesses, Descobertas e Organização Pessoal
 
 **Documento:** SDD.md  
-**Versão:** 0.2 — levantamento inicial consolidado  
-**Status:** Documento-base para especificação; não aprovado como especificação final  
+**Versão:** 0.3 — requisitos e decisões funcionais consolidados  
+**Status:** Especificação funcional em consolidação; decisões da primeira rodada registradas, detalhamento técnico ainda pendente  
 **Metodologia:** Spec-Driven Development (SDD)  
 **Data:** 04/12/2026
 
@@ -539,3 +539,250 @@ Já existem decisões conceituais e técnicas preliminares suficientes para inic
 Este documento deverá evoluir por revisões versionadas. Alterações relevantes deverão registrar o que mudou, por que mudou e quais outros requisitos ou documentos são afetados.
 
 **Princípio central:** reunir interesses, conhecimento, referências e descobertas em um único ambiente personalizável, respeitando a individualidade, a privacidade e o controle de cada usuário.
+
+
+---
+
+## 21. Consolidação da primeira rodada de decisões funcionais — 04/12/2026
+
+Esta seção registra as decisões aprovadas pelo responsável pelo produto durante a primeira rodada de detalhamento. As funcionalidades abaixo permanecem no escopo do YourSpace. A implementação poderá ser organizada em fases técnicas, mas isso não significa remover ou reduzir funcionalidades aprovadas.
+
+### 21.1. Home / Personal Life
+
+- A página inicial será um painel personalizável.
+- Deverá oferecer acesso aos módulos, coleções e itens salvos.
+- Poderá apresentar recomendações da IA e novidades do Explore.
+- O usuário poderá organizar a página conforme suas preferências.
+
+### 21.2. My Closet
+
+- Os itens deverão distinguir peças que o usuário já possui e peças que deseja adquirir.
+- O módulo deverá permitir listas de desejos.
+- O usuário poderá montar looks manualmente com itens próprios, desejados ou mistos.
+- A IA poderá sugerir looks com base nas preferências e no estilo informado ou inferido a partir de dados autorizados.
+- As sugestões poderão considerar ocasiões, como escola, festa, passeio e trabalho.
+- O usuário continuará podendo criar looks sem utilizar a IA.
+
+### 21.3. My Music
+
+- Além de músicas, artistas e álbuns, o módulo deverá contemplar podcasts e playlists.
+- O usuário poderá organizar conteúdos por coleções e categorias personalizadas, como gêneros, favoritos e momentos.
+- Quando houver referência ou integração compatível, o conteúdo deverá permitir abertura no Spotify.
+- A disponibilidade de operações continuará condicionada às APIs e políticas vigentes do serviço externo.
+
+### 21.4. My Room
+
+- O módulo será um ambiente visual personalizável.
+- Poderá receber imagens, pôsteres, referências, músicas, objetos e outros elementos representativos dos interesses do usuário.
+- O usuário poderá organizar os elementos no ambiente e personalizar sua aparência.
+- Deverá oferecer temas visuais, incluindo opções como minimalista, futurista, gamer, streetwear e artístico, sem impedir personalização manual ou temas próprios.
+- O usuário poderá salvar diferentes organizações do ambiente.
+
+### 21.5. Explore
+
+- Deverá oferecer pesquisa manual e recomendações personalizadas.
+- As recomendações poderão considerar interesses, preferências e itens salvos, respeitando as permissões aplicáveis.
+- O usuário poderá salvar conteúdos encontrados diretamente em My Closet, My Music, My Room ou Collections, conforme o tipo de conteúdo.
+- A plataforma deverá identificar ou apresentar a categoria do conteúdo e permitir que o usuário escolha o destino adequado.
+- Os links deverão direcionar aos serviços externos responsáveis; o Explore não será tratado como loja própria.
+
+### 21.6. Collections
+
+- O usuário poderá criar, editar e excluir coleções.
+- Poderá personalizar nome, descrição e capa.
+- Poderá misturar diferentes tipos de conteúdo em uma mesma coleção, incluindo roupas, músicas, artistas, álbuns, podcasts, imagens e links.
+- Poderá organizar e reordenar itens.
+- Deverá haver opções de privacidade e compartilhamento, respeitando as permissões do proprietário.
+
+### 21.7. Education
+
+- O módulo continuará opcional e desativado por padrão.
+- Deverá permitir descobrir fontes confiáveis de pesquisa, bibliotecas, materiais acadêmicos e cursos gratuitos ou pagos.
+- O usuário poderá salvar cursos, materiais e links, organizá-los por matérias e assuntos e acompanhar seu progresso.
+- Poderá criar listas de conteúdos para estudar posteriormente.
+
+### 21.8. Business
+
+- O módulo continuará opcional e desativado por padrão.
+- Deverá permitir organizar projetos, ideias de negócios, referências profissionais, ferramentas, cursos e materiais de empreendedorismo.
+- Deverá permitir acompanhar projetos e suas etapas.
+
+### 21.9. Recursos sociais
+
+- A área social ficará ativada por padrão, mas a participação continuará opcional.
+- Os usuários poderão configurar perfis públicos ou privados.
+- Poderão seguir outros usuários e compartilhar coleções e referências.
+- O módulo deverá possuir feed com publicações e coleções compartilhadas por usuários seguidos.
+- A privacidade do perfil e de cada conteúdo deverá ser respeitada; perfil público não torna automaticamente todos os dados públicos.
+- Não estão aprovados por esta rodada recursos adicionais como mensagens privadas, comentários, curtidas ou chat social.
+
+### 21.10. Inteligência artificial e memória
+
+- A IA deverá atuar integrada aos módulos e não será centrada em um chatbot. O chat poderá existir como opção complementar.
+- Poderá analisar interesses e atividades autorizadas para identificar preferências e adaptar recomendações, organização e sugestões.
+- O usuário poderá visualizar, editar e excluir informações da memória da IA, inclusive limpar a memória.
+- O usuário poderá configurar separadamente quais módulos e informações a IA poderá acessar.
+- A IA poderá executar ações internas autorizadas, como criar coleções, organizar itens, salvar referências e atualizar preferências.
+- Ações internas reversíveis poderão ser automáticas quando previamente autorizadas.
+- Ações destrutivas, públicas, externas ou sensíveis exigirão confirmação.
+- A IA não poderá realizar compras automaticamente.
+- Deverá existir histórico das ações da IA, com data, horário, descrição e módulo afetado, além de opção de desfazer quando tecnicamente reversível.
+- A memória será gratuita para o usuário, sem cobrança adicional específica pelo recurso. Isso não representa promessa de processamento ilimitado ou de uso ilimitado de provedores externos.
+- O provedor e o modelo continuarão sendo selecionados pelo administrador.
+
+### 21.11. Administração
+
+O painel administrativo deverá permitir:
+- Gerenciar usuários e permissões.
+- Gerenciar módulos e categorias.
+- Administrar conteúdos e referências do Explore.
+- Analisar e tratar denúncias sociais.
+- Configurar provedor e modelo de IA.
+- Consultar relatórios e estatísticas da plataforma.
+- Filtrar relatórios por período, módulo e tipo de atividade.
+- Comparar períodos e exportar resultados.
+- Consultar indicadores agregados, como usuários cadastrados/ativos, uso dos módulos, conteúdos populares, atividade social e uso dos recursos de IA.
+
+Relatórios deverão minimizar dados pessoais e respeitar controles de acesso.
+
+### 21.12. Notificações
+
+O sistema deverá oferecer notificações centralizadas para eventos relevantes, incluindo recomendações da IA, novos seguidores, interações sociais, atualizações de cursos, atividades de coleções e avisos da plataforma. O usuário poderá configurar os tipos de notificação e marcar notificações como lidas ou não lidas.
+
+### 21.13. Pesquisa global
+
+- Deverá existir pesquisa global acessível pela interface principal.
+- A pesquisa poderá localizar conteúdos dos módulos, coleções, usuários e publicações públicas, cursos, materiais, projetos e referências.
+- Deverá oferecer filtros por categoria.
+- Os resultados deverão respeitar permissões, privacidade e visibilidade.
+
+### 21.14. Configurações
+
+Deverá existir área central de configurações para:
+- Aparência e temas visuais.
+- Idioma.
+- Notificações.
+- Privacidade.
+- Ativação e desativação de módulos opcionais.
+- Permissões e personalização da IA.
+- Dados e segurança da conta.
+
+As preferências deverão persistir entre sessões e dispositivos.
+
+### 21.15. Segurança, sessões e dados pessoais
+
+- O sistema deverá oferecer autenticação em duas etapas (2FA), gerenciamento de sessões e encerramento individual ou global de outras sessões.
+- Deverá oferecer avisos de atividades suspeitas e fluxos seguros de recuperação de conta.
+- O usuário poderá solicitar exportação de seus dados, incluindo itens, coleções, referências, preferências e demais dados pessoais aplicáveis.
+- O usuário poderá solicitar exclusão da conta, com informação clara sobre dados excluídos e dados que eventualmente precisem ser retidos por obrigação legal ou de segurança.
+- Deverão existir procedimentos de backup e recuperação operados pela plataforma, sem confundir backup administrativo com restauração irrestrita solicitada pelo usuário.
+
+### 21.16. Acesso, dispositivos e idiomas
+
+- A primeira entrega será uma plataforma web acessada pelo navegador, responsiva para computadores, celulares e tablets.
+- A mesma conta e os dados deverão ser sincronizados entre dispositivos.
+- Aplicativos nativos e instalação como PWA não fazem parte do escopo atual; poderão ser avaliados futuramente.
+- O idioma inicial será português do Brasil.
+- A arquitetura deverá permitir adicionar outros idiomas futuramente, mas traduções adicionais não fazem parte da primeira entrega.
+
+### 21.17. Resiliência e status da plataforma
+
+- A indisponibilidade de um serviço externo não deverá interromper módulos que não dependam dele.
+- Falhas do provedor de IA não deverão impedir funcionalidades que não necessitem de IA.
+- A plataforma deverá informar indisponibilidades relevantes de integrações.
+- Deverá existir página pública de status, acessível sem login, com estado dos serviços, avisos de manutenção, histórico de incidentes e comunicados de atualização.
+
+## 22. Requisitos funcionais consolidados da primeira rodada
+
+Os requisitos abaixo consolidam as decisões aprovadas. IDs são estáveis para rastreabilidade; requisitos ainda dependentes de decisões técnicas deverão receber critérios de aceitação detalhados antes da implementação.
+
+| ID | Requisito funcional |
+|---|---|
+| RF-001 | O sistema deverá permitir criar conta, autenticar e recuperar acesso por mecanismos seguros. |
+| RF-002 | O sistema deverá apresentar uma Home personalizável com acesso aos módulos, itens, coleções, recomendações e novidades do Explore. |
+| RF-003 | O sistema deverá permitir cadastrar, pesquisar, classificar e salvar itens pessoais em módulos compatíveis. |
+| RF-004 | O My Closet deverá distinguir itens possuídos e desejados e permitir listas de desejos. |
+| RF-005 | O My Closet deverá permitir criar e organizar looks com itens possuídos, desejados ou mistos. |
+| RF-006 | A IA deverá sugerir looks considerando preferências autorizadas e ocasiões informadas ou selecionadas pelo usuário. |
+| RF-007 | O My Music deverá organizar músicas, artistas, álbuns, podcasts e playlists, com categorias e coleções personalizadas. |
+| RF-008 | O sistema deverá integrar ou vincular conteúdos musicais ao Spotify conforme recursos oficialmente disponíveis e autorizados. |
+| RF-009 | O My Room deverá permitir compor e personalizar um ambiente visual com elementos pessoais e temas. |
+| RF-010 | O Explore deverá oferecer pesquisa manual e recomendações personalizadas de conteúdos e referências. |
+| RF-011 | O usuário deverá poder salvar conteúdos do Explore em módulos pessoais ou coleções compatíveis. |
+| RF-012 | O sistema deverá permitir criar, editar, excluir, personalizar e organizar coleções com tipos mistos de conteúdo. |
+| RF-013 | O Education deverá permitir descobrir, salvar e organizar fontes, cursos e materiais, além de acompanhar progresso. |
+| RF-014 | O Business deverá permitir organizar projetos, ideias, referências, ferramentas e materiais profissionais, com acompanhamento de etapas. |
+| RF-015 | O sistema deverá permitir configurar módulos opcionais, mantendo Education e Business desativados por padrão e preservando seus dados quando desativados. |
+| RF-016 | O sistema deverá oferecer perfis públicos ou privados, seguimento de usuários, compartilhamento autorizado e feed social. |
+| RF-017 | O sistema deverá respeitar a visibilidade individual de perfis e conteúdos em todas as consultas, pesquisas e compartilhamentos. |
+| RF-018 | A IA deverá oferecer recomendações automáticas e sob solicitação nos módulos autorizados. |
+| RF-019 | O usuário deverá poder consultar, editar, excluir e limpar sua memória de IA. |
+| RF-020 | O usuário deverá configurar permissões de acesso da IA por módulo e por categoria de informação. |
+| RF-021 | A IA deverá executar ações internas autorizadas, respeitando confirmação obrigatória para ações destrutivas, públicas, externas ou sensíveis. |
+| RF-022 | O sistema deverá registrar ações da IA e permitir desfazer ações reversíveis quando possível. |
+| RF-023 | O administrador deverá gerenciar usuários, permissões, módulos, categorias, catálogo, denúncias e configuração do provedor de IA. |
+| RF-024 | O administrador deverá consultar, filtrar, comparar e exportar relatórios e estatísticas autorizados. |
+| RF-025 | O sistema deverá gerar notificações configuráveis sobre eventos relevantes. |
+| RF-026 | O sistema deverá oferecer pesquisa global com filtros e respeito às permissões de acesso. |
+| RF-027 | O sistema deverá oferecer configurações centrais de aparência, idioma, privacidade, notificações, módulos, IA e conta. |
+| RF-028 | O sistema deverá oferecer 2FA, gerenciamento de sessões e encerramento de sessões. |
+| RF-029 | O usuário deverá poder solicitar exportação de seus dados e exclusão de sua conta. |
+| RF-030 | O sistema deverá disponibilizar a experiência web responsiva e sincronizar dados entre dispositivos autenticados. |
+| RF-031 | O sistema deverá disponibilizar página pública de status e comunicados operacionais. |
+| RF-032 | O sistema deverá manter módulos independentes de falhas em serviços externos sempre que tecnicamente possível. |
+
+## 23. Requisitos não funcionais consolidados
+
+| ID | Requisito não funcional |
+|---|---|
+| RNF-001 | Segurança e privacidade deverão ser consideradas desde a arquitetura, incluindo autenticação, autorização, proteção de segredos e isolamento de dados. |
+| RNF-002 | A aplicação deverá ser responsiva e utilizável em navegadores modernos em computadores, celulares e tablets. |
+| RNF-003 | Os dados e preferências do usuário deverão permanecer sincronizados entre dispositivos após autenticação. |
+| RNF-004 | A arquitetura deverá ser modular e permitir expansão de categorias, módulos e idiomas sem reestruturação desnecessária. |
+| RNF-005 | A indisponibilidade de uma integração externa deverá ter impacto limitado aos recursos que dependem dela. |
+| RNF-006 | A plataforma deverá informar falhas relevantes e disponibilizar status público dos serviços. |
+| RNF-007 | Dados pessoais, memórias, arquivos e conteúdos privados deverão ter acesso restrito ao proprietário e a papéis autorizados. |
+| RNF-008 | A implementação deverá observar a LGPD e demais obrigações aplicáveis, com mecanismos de transparência, exportação, correção e exclusão quando cabíveis. |
+| RNF-009 | A integração com serviços externos deverá respeitar APIs, permissões, termos, limites e políticas vigentes. |
+| RNF-010 | Segredos, tokens e chaves privilegiadas não poderão ser expostos no frontend, em repositórios públicos ou em registros de aplicação. |
+| RNF-011 | A interface deverá manter consistência de navegação e comportamento entre tamanhos de tela e dispositivos compatíveis. |
+| RNF-012 | A plataforma deverá manter documentação sincronizada com requisitos, arquitetura, banco e implementação. |
+
+## 24. Regras de negócio consolidadas
+
+- **RN-001 — Escopo:** todas as funcionalidades aprovadas neste SDD permanecem no escopo do produto; fases de entrega não autorizam omissão definitiva.
+- **RN-002 — Módulos opcionais:** Education e Business iniciam desativados; desativar um módulo não apaga os dados associados.
+- **RN-003 — Social:** a área social inicia ativada, mas a participação e o compartilhamento são opcionais.
+- **RN-004 — Privacidade:** visibilidade pública de perfil não torna automaticamente públicos todos os recursos do usuário.
+- **RN-005 — My Closet:** itens possuídos e desejados são estados distintos e ambos podem compor looks.
+- **RN-006 — IA:** acesso da IA aos dados depende de permissões configuradas pelo usuário e das permissões do próprio conteúdo.
+- **RN-007 — Confirmação:** ações destrutivas, públicas, externas ou sensíveis exigem confirmação explícita.
+- **RN-008 — Compras:** a IA não pode concluir compras automaticamente.
+- **RN-009 — Memória:** o recurso de memória não terá cobrança adicional específica ao usuário; limites operacionais e de processamento deverão ser transparentes.
+- **RN-010 — Integrações:** indisponibilidade de serviço externo não deverá bloquear funcionalidades independentes.
+- **RN-011 — Plataforma inicial:** acesso via navegador; PWA e aplicativos nativos não integram o escopo atual.
+- **RN-012 — Idioma:** português do Brasil será o idioma inicial; estrutura preparada para internacionalização futura.
+- **RN-013 — Status:** a página de status será pública e não exigirá autenticação.
+- **RN-014 — Exportação e exclusão:** solicitações de dados deverão seguir políticas de segurança, retenção e obrigações legais.
+
+## 25. Pontos ainda pendentes de detalhamento
+
+A aprovação desta rodada não elimina decisões necessárias antes da implementação. Permanecem pendentes, entre outros:
+- Fluxos completos e critérios de aceitação por requisito.
+- Campos de perfil, nomes de usuário e níveis administrativos.
+- Regras detalhadas de seguidores, solicitações para perfis privados, bloqueios e denúncias.
+- Formatos, limites e regras de arquivos e imagens.
+- Catálogo, taxonomia, curadoria e critérios de confiabilidade do Explore.
+- Detalhes de sincronização e permissões da API do Spotify.
+- Estrutura, retenção, limites e política de consentimento da memória de IA.
+- Matriz de permissões e classificação de cada ação da IA.
+- Regras de notificações e preferências por canal.
+- Escopo e formato de exportação de dados.
+- Procedimentos de backup, restauração e exclusão.
+- Métricas, retenção e controles de acesso dos relatórios administrativos.
+- Metas mensuráveis de disponibilidade, desempenho, acessibilidade e recuperação.
+- Arquitetura técnica detalhada e critérios de implantação.
+
+## 26. Estado atualizado
+
+A primeira rodada de levantamento funcional foi consolidada. O escopo funcional aprovado está registrado nas seções 21 a 24. O projeto ainda não está autorizado para implementação automática: os pontos pendentes da seção 25 deverão ser detalhados, e as decisões técnicas e de segurança deverão ser validadas antes de código, migrations ou configuração de produção.
