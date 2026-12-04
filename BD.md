@@ -2,8 +2,8 @@
 ## Plataforma Digital de Interesses, Descobertas e Organização Pessoal
 
 **Documento:** BD.md  
-**Versão:** 0.1 — proposta conceitual inicial  
-**Status:** Rascunho para análise; não aprovado para implementação  
+**Versão:** 0.2 — modelo conceitual alinhado à primeira rodada funcional  
+**Status:** Modelo conceitual atualizado; entidades e políticas ainda não aprovadas para implementação  
 **Banco de dados pretendido:** Supabase / PostgreSQL  
 **Autenticação:** Supabase Auth  
 **Regras de negócio:** PHP no servidor  
@@ -648,3 +648,186 @@ Ele ainda não contém:
 - Aprovação de todas as tabelas candidatas.
 
 A próxima etapa deverá revisar as entidades, relacionamentos e permissões, começando pelos dados pessoais, módulos, itens, coleções e autenticação. Somente depois da validação deverá ser produzido o esquema físico do Supabase.
+
+
+---
+
+## 21. Atualização do modelo conceitual após a primeira rodada funcional
+
+Esta seção complementa as entidades candidatas anteriores para refletir as funcionalidades aprovadas no SDD, versão 0.3. As tabelas e colunas descritas continuam conceituais. Não constituem SQL aprovado nem autorização para criar migrations.
+
+### 21.1. Itens e estados do My Closet
+
+A entidade `user_items` deverá suportar, para o My Closet, pelo menos os estados:
+- `owned`: item que o usuário possui.
+- `wanted`: item que deseja adquirir.
+- `reference`: referência sem declaração de posse ou intenção de compra, se aplicável.
+
+A lista final de valores deverá ser validada e restringida no banco. Looks (`outfits`) e seus itens associados deverão aceitar tanto itens `owned` quanto `wanted`. A regra deverá ser validada no servidor, não apenas na interface.
+
+### 21.2. Looks e ocasiões
+
+A entidade `outfits` deverá contemplar:
+- Criação manual ou por IA.
+- Itens próprios e desejados na mesma combinação.
+- Ocasião associada, quando informada (por exemplo, escola, festa, passeio ou trabalho).
+- Metadados suficientes para registrar a origem da sugestão e permitir histórico ou reversão quando aplicável.
+
+Campos candidatos adicionais:
+- `occasion_code` — TEXT nullable, validado contra catálogo de ocasiões.
+- `ai_recommendation_id` — UUID nullable, se houver referência persistida à recomendação.
+- `updated_at` — TIMESTAMPTZ.
+
+### 21.3. My Music e conteúdos externos
+
+O modelo de referências externas deverá suportar tipos como música, artista, álbum, podcast e playlist, sem presumir que a API do Spotify disponibilize todas as operações para todos os tipos.
+
+A tabela `user_external_content` deverá permitir organização por coleções e categorias. Se playlists forem criadas dentro do YourSpace, diferenciar playlist interna de referência a playlist externa.
+
+### 21.4. My Room e composição visual
+
+Será necessário modelar a composição do ambiente, além de apenas salvar referências. Entidades candidatas:
+- `room_layouts`: layouts ou versões salvas de um ambiente do usuário.
+- `room_elements`: elementos posicionados em um layout, com referência a mídia, item pessoal ou conteúdo externo.
+- `room_themes`: catálogo de temas disponíveis, incluindo temas predefinidos e opções personalizadas.
+
+Atributos de posição, dimensão, camada e estilo deverão ser validados e limitados. Não confiar em coordenadas ou valores de estilo arbitrários enviados pelo cliente. A estratégia de versionamento e renderização permanece pendente.
+
+### 21.5. Explore e salvamento entre módulos
+
+O fluxo de salvar conteúdos do Explore em My Closet, My Music, My Room ou Collections deverá manter a origem do conteúdo e sua referência externa quando aplicável.
+
+A modelagem deverá evitar duplicação desnecessária de metadados. Avaliar uma relação entre item pessoal e entrada de catálogo/referência externa, com validação de propriedade e permissões. Coleções deverão poder reunir tipos distintos de conteúdo; a solução atual `collection_items` precisa ser revista caso só aceite `user_items`.
+
+### 21.6. Education e acompanhamento de progresso
+
+Entidades candidatas adicionais:
+- `learning_resources`: cursos, materiais, fontes e referências educacionais curadas.
+- `user_learning_resources`: recursos salvos por usuário, com estado e progresso.
+- `learning_subjects` ou taxonomia equivalente: matérias e assuntos.
+- `learning_progress_events`: eventos de progresso, se o histórico detalhado for necessário.
+
+O progresso deverá distinguir dados informados pelo usuário de dados sincronizados com plataformas externas. Não presumir sincronização automática com provedores de cursos.
+
+### 21.7. Business e projetos
+
+Entidades candidatas adicionais:
+- `business_projects`: projetos ou ideias de negócio de propriedade do usuário.
+- `business_project_stages`: etapas e estado de andamento.
+- `business_resources`: ferramentas, cursos, referências e materiais profissionais salvos.
+
+A autorização deverá garantir isolamento por proprietário. Compartilhamento de projetos não foi aprovado nesta rodada e não deverá ser presumido.
+
+### 21.8. Social: feed, perfis e compartilhamentos
+
+Além de `follows` e `content_shares`, avaliar:
+- Campos de visibilidade e estado do perfil em `profiles`.
+- `feed_entries` ou uma estratégia de consulta derivada para publicações/coleções compartilhadas por usuários seguidos.
+- `follow_requests`, caso perfis privados exijam aprovação antes de estabelecer seguimento.
+- `reports` para denúncias e estado de moderação.
+
+O feed deverá conter somente conteúdos efetivamente compartilhados e visíveis ao usuário solicitante. Não duplicar conteúdo privado em tabelas de feed sem manter autorização e sincronização de visibilidade. Comentários, curtidas e mensagens não foram aprovados e não devem ser adicionados por suposição.
+
+### 21.9. Notificações
+
+Entidade candidata:
+- `notifications`: destinatário, tipo, origem, referência opcional, estado de leitura, data de criação e metadados mínimos.
+
+Preferências:
+- `notification_preferences`: preferências por usuário e tipo de notificação, com opção de ativação/desativação.
+
+Tipos previstos incluem recomendações da IA, novos seguidores, interações sociais aprovadas, atualizações de cursos, atividades de coleções e comunicados da plataforma. Definir canais (in-app, e-mail ou push) separadamente; não presumir canais não aprovados.
+
+### 21.10. Pesquisa global
+
+A pesquisa global deverá consultar os módulos e conteúdos permitidos ao usuário. A arquitetura de pesquisa (PostgreSQL full-text, índices trigram, serviço externo ou combinação) ainda deverá ser escolhida após avaliação de volume, idioma, filtros e desempenho.
+
+Resultados de pesquisa nunca deverão contornar RLS, visibilidade de perfil, permissões de compartilhamento ou controles de módulo.
+
+### 21.11. Permissões e memória da IA
+
+Além de `ai_memories`, avaliar:
+- `ai_access_preferences`: permissões do usuário por módulo e categoria de dado.
+- `ai_memory_controls` ou campos equivalentes: estado, preferências e políticas de retenção da memória.
+- Relação explícita entre uma memória e sua origem, quando necessário para consulta, correção e exclusão.
+
+As permissões deverão ser verificadas no servidor a cada operação. A IA não poderá receber dados apenas porque existe uma memória ou relação no banco. A autorização do usuário não substitui a autorização do proprietário do conteúdo compartilhado.
+
+### 21.12. Histórico e reversão de ações da IA
+
+A tabela `ai_action_logs` deverá registrar, além do estado e confirmação:
+- Ação solicitada e ação efetivamente executada.
+- Módulo e alvo da operação.
+- Data/hora de solicitação, confirmação e execução.
+- Resultado e eventual falha.
+- Identificador de operação reversa ou referência ao estado anterior, quando tecnicamente possível.
+
+Não armazenar prompts completos, segredos ou conteúdo privado excessivo. A reversão deverá ser implementada por operações compensatórias controladas no servidor; não presumir que toda ação possa ser desfeita.
+
+### 21.13. Administração, relatórios e auditoria
+
+Entidades candidatas:
+- `admin_reports` ou geração sob demanda, conforme necessidade.
+- `platform_metrics_daily` para métricas agregadas, caso retenção histórica seja necessária.
+- `moderation_reports` ou `reports` para denúncias sociais.
+- `audit_events` para ações administrativas e eventos de segurança.
+
+Métricas deverão ser agregadas sempre que possível. A modelagem não deverá oferecer ao administrador acesso irrestrito ao conteúdo privado dos usuários apenas para gerar estatísticas.
+
+### 21.14. Status público e incidentes
+
+Entidades candidatas:
+- `platform_services`: catálogo dos serviços monitorados, internos e externos.
+- `service_incidents`: incidentes, severidade, estado, início, resolução e descrição pública.
+- `status_updates`: comunicados e atualizações associados a incidentes ou manutenção.
+
+A leitura da página de status será pública e sem autenticação. Escrita e atualização deverão ser restritas a administradores autorizados. O modelo deverá distinguir indisponibilidade confirmada de estado desconhecido ou não monitorado.
+
+### 21.15. Segurança de conta, sessões e 2FA
+
+A autenticação principal continuará sob responsabilidade do Supabase Auth, sujeito à validação dos recursos efetivamente disponíveis na configuração escolhida.
+
+Não duplicar senhas, segredos TOTP ou códigos de recuperação em tabelas comuns. Para sessões e dispositivos, avaliar os recursos nativos do provedor de autenticação e armazenar apenas metadados necessários, se a aplicação precisar de uma visão complementar. O desenho final de 2FA, revogação e sessões deverá ser validado antes da implementação.
+
+### 21.16. Exportação, exclusão e backups
+
+Entidade candidata:
+- `data_export_requests`: solicitação, estado, datas, formato e referência protegida ao arquivo gerado.
+- `account_deletion_requests`: solicitação, estado, confirmação, processamento e resultado.
+
+Arquivos exportados deverão ter acesso temporário e restrito, expiração e registro mínimo de auditoria. Backups da plataforma deverão seguir política operacional separada, com controles de acesso, retenção e testes de restauração. Não expor backups administrativos como mecanismo de exportação do usuário.
+
+### 21.17. Preferências, aparência e internacionalização
+
+A tabela `user_preferences` deverá suportar preferências de aparência, idioma, notificações, privacidade e comportamento da IA, evitando concentrar segredos ou dados estruturados críticos em JSONB sem validação.
+
+O idioma inicial será pt-BR. A estrutura poderá armazenar preferência de idioma por usuário, mas traduções adicionais não são necessárias na primeira entrega.
+
+### 21.18. Requisitos transversais do modelo
+
+- Todas as entidades de propriedade pessoal deverão possuir relação inequívoca com o usuário proprietário.
+- RLS deverá ser projetado e testado para leitura, inserção, atualização e exclusão.
+- Dados públicos deverão ser explicitamente publicados; nunca inferir publicidade a partir da existência de um perfil público.
+- Operações administrativas e ações da IA deverão ser autorizadas no servidor.
+- Índices de pesquisa não poderão revelar conteúdo não autorizado.
+- Tokens e segredos de integrações deverão permanecer em armazenamento seguro fora de tabelas públicas.
+- Dados agregados de relatórios deverão reduzir possibilidade de identificação individual.
+- Exclusões deverão considerar arquivos, relações, compartilhamentos, logs e obrigações de retenção.
+
+## 22. Alinhamento e pendências
+
+O modelo conceitual foi ampliado para refletir os requisitos funcionais consolidados no SDD versão 0.3. Antes de SQL ou migrations, ainda será necessário:
+1. Revisar entidades existentes e novas, eliminando duplicidades.
+2. Definir cardinalidades, chaves, restrições e tipos finais.
+3. Definir estratégia de referências polimórficas ou alternativas normalizadas.
+4. Definir o catálogo oficial de módulos, categorias, tipos e estados.
+5. Desenhar RLS tabela por tabela e testar cenários entre usuários.
+6. Definir armazenamento, limites e políticas de arquivos.
+7. Definir ciclo de vida, retenção, exportação, exclusão e backup.
+8. Definir índices e estratégia de pesquisa.
+9. Validar recursos reais do Supabase Auth e APIs externas.
+10. Aprovar o esquema físico antes de gerar migrations.
+
+## 23. Estado atualizado
+
+Este documento continua sendo um **modelo conceitual**. A atualização registra entidades e relações que serão necessárias para atender ao escopo aprovado, mas não significa que todas as tabelas estejam aprovadas para criação. Não contém SQL executável, migrations ou políticas RLS finais.
